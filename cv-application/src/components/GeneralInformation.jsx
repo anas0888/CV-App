@@ -1,5 +1,8 @@
 import { useState } from "react";
 import "./GeneralInformation.css";
+import DatePicker from "react-datepicker"
+import "react-datepicker/dist/react-datepicker.css"
+
 export default function GeneralInformation() {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -109,6 +112,8 @@ export default function GeneralInformation() {
           onChange={handleChanges}
           placeholder="Plase write the title of your study"
           required />
+
+
         </div>
       </form>
     </div>
