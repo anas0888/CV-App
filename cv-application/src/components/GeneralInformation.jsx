@@ -98,6 +98,17 @@ export default function GeneralInformation() {
             placeholder="Please enter your school name"
             required
           />
+
+          <label htmlFor="titleOfStudy" className="formLabel">Title of Study</label>
+          <input
+          id = "titleOfStudy"
+          type = "text"
+          name="titleOf Study"
+          className="form-input"
+          value= {formData.titleOfStudy}
+          onChange={handleChanges}
+          placeholder="Plase write the title of your study"
+          required />
         </div>
       </form>
     </div>
