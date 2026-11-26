@@ -1,5 +1,5 @@
 import { useState } from "react";
-import './GeneralInformation.css';
+import "./GeneralInformation.css";
 export default function GeneralInformation() {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -38,35 +38,68 @@ export default function GeneralInformation() {
     });
   };
 
-
-return(
-<div className="form-container">
-    <h2 className="form-title">General Information</h2>
-    <form onSubmit={handleSubmit} className="info-form">
+  return (
+    <div className="form-container">
+      <h2 className="GeneralInformation">General Information</h2>
+      <form onSubmit={handleSubmit} className="info-form">
         <div className="form-group">
-            <label htmlFor="fullName" className="formLabel">
-                Full Name *
-            </label>
-            <input id="fullName"
-            type = "test"
-            name = "fullName"
+          <label htmlFor="fullName" className="formLabel">
+            Full Name *
+          </label>
+          <input
+            id="fullName"
+            type="text"
+            name="fullName"
             className="form-input"
-            value = {formData.fullName}
+            value={formData.fullName}
             onChange={handleChanges}
             placeholder="Anas Dagga"
             required
-            >
-            </input>
-            <label htmlFor="Email" className="formLabel">Email</label>
-            <input id  = "Email"
-            type = "test"
-            name = "Email"
+          ></input>
+          <label htmlFor="Email" className="formLabel">
+            Email
+          </label>
+          <input
+            id="Email"
+            type="text"
+            name="Email"
             className="form-input"
-            value = {formData.email}
+            value={formData.email}
             onChange={handleChanges}
             placeholder="anasdagga71@gmail.com"
-            required></input>
+            required
+          ></input>
+          <label htmlFor="PhoneNumber" className="formLabel">
+            Phone No.
+          </label>
+          <input
+            id="PhoneNumber"
+            type="tel"
+            name="phoneNumber"
+            className="form-input"
+            value={formData.phoneNumber}
+            onChange={handleChanges}
+            placeholder="xxxxxxxxxxx"
+            required
+          />
+        
+        <h2 className="EducationInformation">Education Information</h2>
+        
+          <label htmlFor="schoolName" className="formLabel">
+            School Name
+          </label>
+          <input
+            id="schoolName"
+            type="text"
+            name="schoolName"
+            className="form-input"
+            value={formData.schoolName}
+            onChange={handleChanges}
+            placeholder="Please enter your school name"
+            required
+          />
         </div>
-    </form>
-</div>
-)}
+      </form>
+    </div>
+  );
+}
