@@ -10,6 +10,11 @@ const emptyForm = {
   schoolName: "",
   titleOfStudy: "",
   studyDate: new Date(),
+  companyName:"",
+  positionTitle:"",
+  mainResponsibility:"",
+  StartingDateOfWord: new Date(),
+  lastDayOfWork: new Date(),   
 };
 
 export default function GeneralInformation() {
@@ -132,6 +137,56 @@ export default function GeneralInformation() {
             className="form-input"
             required
           />
+          <h2 className="Practical exprience">Practical Exprience</h2>
+          <label htmlFor="practicalExprience" className="formLabel">
+            Company Name
+          </label>
+          <input
+          id = "companyName"
+          type="text"
+          name="companyName"
+          className="form-input"
+          value={formData.companyName}
+          onChange={handleChanges}
+          placeholder="Please write the name of your company"
+          />
+          <label htmlFor="mainResponsibility">Main Responsibility</label>
+          <input 
+          id = "mainResponsibility"
+          type = "text"
+          name="mainResponsibility"
+          className="form-input"
+          value={formData.mainResponsibility}
+          onChange={handleChanges}
+          placeholder="define your work role"
+          />
+
+          <label htmlFor="StartingDateOfWord">Starting Date of Work</label>
+          <DatePicker
+            id="StartingDateOfWord"
+            selected={formData.StartingDateOfWord}
+            onChange={(date) =>
+              setFormData((prev) => ({ ...prev, StartingDateOfWord: date }))
+            }
+            dateFormat="dd/MM/yyyy"
+            placeholderText="Click to select date"
+            className="form-input"
+            required
+          />
+
+          <label htmlFor="lastDayOfWork">Starting Date of Work</label>
+          <DatePicker
+            id="lastDayOfWork"
+            selected={formData.lastDayOfWork}
+            onChange={(date) =>
+              setFormData((prev) => ({ ...prev, lastDayOfWork: date }))
+            }
+            dateFormat="dd/MM/yyyy"
+            placeholderText="Click to select date"
+            className="form-input"
+            required
+          />
+
 
           {error && <p className="form-error">{error}</p>}
 
