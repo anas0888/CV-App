@@ -13,7 +13,7 @@ const emptyForm = {
   companyName:"",
   positionTitle:"",
   mainResponsibility:"",
-  StartingDateOfWord: new Date(),
+  StartingDateOfWork: new Date(),
   lastDayOfWork: new Date(),   
 };
 
@@ -161,7 +161,7 @@ export default function GeneralInformation() {
           placeholder="define your work role"
           />
 
-          <label htmlFor="StartingDateOfWord">Starting Date of Work</label>
+          <label htmlFor="StartingDateOfWork">Starting Date of Work</label>
           <DatePicker
             id="StartingDateOfWord"
             selected={formData.StartingDateOfWord}
@@ -186,6 +186,7 @@ export default function GeneralInformation() {
             className="form-input"
             required
           />
+          <p>* If you are a fresher don't put anything in the practical exprience</p>
 
 
           {error && <p className="form-error">{error}</p>}
@@ -206,6 +207,11 @@ export default function GeneralInformation() {
             {submittedData.titleOfStudy}, {submittedData.schoolName}
           </p>
           <p>{submittedData.studyDate.toLocaleDateString("en-GB")}</p>
+          <p>{submittedData.companyName}</p>
+          <p>{submittedData.mainResponsibility}</p>
+          <p>{submittedData.StartingDateOfWork.toLocaleDateString("en-GB")}</p>
+            <p>{submittedData.lastDayOfWork.toLocaleDateString("en-GB")}</p>
+
         </div>
       )}
     </div>
